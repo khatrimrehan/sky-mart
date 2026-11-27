@@ -70,7 +70,7 @@ const About = () => {
 ];
 
   return (
-    <div className="bg-[#131415] text-white px-5 lg:px-10 pb-16 lg:pb-24">
+    <div className="bg-[#131415] text-white px-5 lg:px-8   lg:pb-3">
       <div className="max-w-[1150px] mx-auto">
 
         {/* Hero Section */}
