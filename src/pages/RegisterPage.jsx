@@ -50,7 +50,7 @@ const RegisterPage = () => {
     localStorage.setItem("loggedInUser", JSON.stringify(data));
 
     toast.success("Registered successfully", {
-      description: "Welcome! You have successfully Registered.",
+      description: `Welcome! ${data.name} You have successfully Registered.`,
       duration: 3000,
     });
 
@@ -68,12 +68,12 @@ const RegisterPage = () => {
       description:
         "Discover carefully selected products with exceptional quality and design.",
     },
-    {
-      icon: Truck,
-      title: "Priority Global Delivery",
-      description:
-        "Experience fast, reliable and secure delivery straight to your doorstep.",
-    },
+    // {
+    //   icon: Truck,
+    //   title: "Priority Global Delivery",
+    //   description:
+    //     "Experience fast, reliable and secure delivery straight to your doorstep.",
+    // },
     {
       icon: Tags,
       title: "Exclusive Access & Pricing",
@@ -84,7 +84,7 @@ const RegisterPage = () => {
 
   return (
     <div className="flex-1 bg-[#131415] text-white flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-[1280px] grid grid-cols-1 lg:grid-cols-2 items-center gap-16 lg:gap-28">
+      <div className="w-full max-w-[1220px] grid grid-cols-1 lg:grid-cols-2 items-center gap-16 lg:gap-28">
         {/* Left Section */}
         <div className="hidden lg:block">
           <div className="inline-flex items-center gap-2 bg-[#262728] rounded-full px-3 py-1.5 text-xs tracking-widest">

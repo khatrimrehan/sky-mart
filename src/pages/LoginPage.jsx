@@ -35,16 +35,18 @@ const LoginPage = () => {
     setLoggedInUser(user);
     localStorage.setItem("loggedInUser", JSON.stringify(user));
     toast.success("Login successful", {
-      description: "Welcome back! You have successfully signed in.",
-      duration: 3000,
+      description: `Welcome back ${loggedInUser.name}!`,
+      duration: 1000,
     });
     navigate("/home");
     reset();
   };
 
+  
+
   return (
     <div className="flex-1 bg-[#131415] text-white flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-[1280px] grid grid-cols-1 lg:grid-cols-2 items-center gap-16 lg:gap-28">
+      <div className="w-full max-w-[1220px] grid grid-cols-1 lg:grid-cols-2 items-center gap-16 lg:gap-28">
         {/* Left Section */}
         <div className="hidden lg:block">
           <div className="inline-flex items-center gap-2 bg-[#262728] rounded-full px-3 py-1.5 text-xs tracking-widest">

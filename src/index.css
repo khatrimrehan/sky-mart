@@ -6,7 +6,14 @@ body,
   background-color: #131415;
   color: #fff;
 }
+/* Hide scrollbar for all browsers */
+* {
+  scrollbar-width: none;
+}
 
+*::-webkit-scrollbar {
+  display: none;
+}
 body {
   overflow-x: hidden;
 }

@@ -6,6 +6,10 @@ import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
 
 import ProtectedRoute from "./ProtectedRoute";
+import Home from "../pages/Home";
+import Shop from "../pages/Shop";
+import About from "../pages/About";
+import Cart from "../pages/Cart";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -24,13 +28,28 @@ const AppRoutes = () => {
       ],
     },
     {
-      path: "/home",
+      path: "/",
       element: <ProtectedRoute />,
       children: [
         {
-            path:"",
-            element:<MainLayout />
-        }
+          path: "",
+          element: <MainLayout />,
+          children: [
+            {
+              path: "/home",
+              element: <Home />,
+            },
+            {
+              path: "/products",
+              element: <Shop />,
+            },
+            {
+              path: "/about",
+              element: <About />,
+            },
+           
+          ],
+        },
       ],
     },
   ]);
