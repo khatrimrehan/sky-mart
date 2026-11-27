@@ -25,7 +25,7 @@ const Footer = () => {
               <ShoppingBag size={28} className="text-blue-100" />
 
               <h2 className="text-xl lg:text-2xl font-semibold tracking-tight">
-                SKYMART
+                SkyMart
               </h2>
             </Link>
 

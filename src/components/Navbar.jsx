@@ -53,7 +53,7 @@ const Navbar = ({ setCartOpen, authOnly = false }) => {
   ];
 
   const handleLogout = () => {
-    setLoggedInUser(null);
+    setLoggedInUser(localStorage.removeItem("loggedInUser"));
     navigate("/", { replace: true });
   };
 
@@ -65,7 +65,7 @@ const Navbar = ({ setCartOpen, authOnly = false }) => {
           <ShoppingBag size={26} className="text-blue-100" />
 
           <h1 className="text-base lg:text-xl font-semibold tracking-tight">
-            SKYMART
+            SkyMart
           </h1>
         </Link>
 
