@@ -14,6 +14,7 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { toast } from "sonner";
 
 const SingleProductCard = () => {
   const [singleDataApiDetail, setSingleDataApiDetail] = useState([]);
@@ -128,7 +129,7 @@ const SingleProductCard = () => {
                   </span>
 
                   {/* Quantity Controls */}
-                  <div className="flex items-center gap-1 bg-[#131415]/20 border border-white/10 rounded-lg p-[3px] lg:p-[5px]">
+                  <div className="flex items-center gap-1 bg-[#131415]/20 border border-white/10 rounded-lg p-[3px] lg:p-[5p">
                     <button
                       onClick={() => decreaseQuantity(cartItem.id)}
                       className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/10 active:scale-90 transition cursor-pointer"
@@ -154,7 +155,23 @@ const SingleProductCard = () => {
               ) : (
                 <button
                   disabled={!singleDataApiDetail.id}
-                  onClick={() => addToCart(singleDataApiDetail)}
+                  onClick={() => {
+                    addToCart(singleDataApiDetail);
+                    toast.success("Product Added To Cart", {
+                      duration: 1500,
+                      position: "top-left",
+                      richColors: false,
+                      style: {
+                        background: "#192129",
+                        color: "#ACB9C8",
+                        border: "1px solid #354555",
+                      },
+                      classNames: {
+                        title: "!text-lg !font-semibold",
+                        description: "!text-sm !text-[#8192A5]",
+                      },
+                    });
+                  }}
                   className="cart-button-animation flex-1 min-w-0 h-14 lg:h-15 flex items-center justify-center gap-3 bg-white text-black rounded-xl text-sm lg:text-lg font-medium hover:bg-blue-100 active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
                 >
                   <ShoppingCart size={21} />
@@ -256,7 +273,7 @@ const SingleProductCard = () => {
           </div>
         </section>
 
-        {/* Related Products */}
+        {/* Related Products 
         <section className="mt-14 lg:mt-20">
           <div className="flex items-center justify-between gap-3 mb-6">
             <div>
@@ -278,9 +295,9 @@ const SingleProductCard = () => {
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 lg:gap-4">
-            {/* Map your related products here */}
+            {/* Map your related products here 
           </div>
-        </section>
+        </section>*/}
       </div>
     </div>
   );

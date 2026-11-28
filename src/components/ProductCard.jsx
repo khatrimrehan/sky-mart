@@ -2,6 +2,8 @@ import { ShoppingCart, Star, Minus, Plus } from "lucide-react";
 import { useNavigate } from "react-router";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
+import { toast } from "sonner";
+
 
 const ProductCard = ({ product }) => {
   const { cart, addToCart, increaseQuantity, decreaseQuantity } =
@@ -98,6 +100,9 @@ const ProductCard = ({ product }) => {
                 onClick={(e) => {
                   e.stopPropagation();
                   addToCart(product);
+                  toast.success("Product Added To Cart", {
+                    duration: 1500,
+                  });
                 }}
                 className="cart-button-animation flex items-center justify-center gap-1.5 bg-white text-black rounded-lg px-3 lg:px-4 py-2 text-xs lg:text-sm font-medium hover:bg-blue-100 active:scale-95 transition cursor-pointer"
               >

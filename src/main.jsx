@@ -14,7 +14,6 @@ createRoot(document.getElementById("root")).render(
       theme="dark"
       position="top-right"
       richColors
-      closeButton
       duration={3000}
       toastOptions={{
         classNames: {

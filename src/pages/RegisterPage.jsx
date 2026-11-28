@@ -52,6 +52,17 @@ const RegisterPage = () => {
     toast.success("Registered successfully", {
       description: `Welcome! ${data.name} You have successfully Registered.`,
       duration: 3000,
+      position: "top-left",
+      richColors: false,
+      style: {
+        background: "#192129",
+        color: "#ACB9C8",
+        border: "1px solid #354555",
+      },
+      classNames: {
+        title: "!text-lg !font-semibold",
+        description: "!text-sm !text-[#8192A5]",
+      },
     });
 
     navigate("/Home");

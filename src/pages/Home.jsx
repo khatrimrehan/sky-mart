@@ -3,9 +3,10 @@ import { Link } from "react-router";
 import { ArrowRight, Package, TrendingUp, Star, Tag } from "lucide-react";
 import { Auth } from "../context/MyContext";
 import { CartContext } from "../context/CartContext";
+import HomeCollection from "./HomeCollection";
 
 const Home = () => {
-  let { totalQuantity } = useContext(CartContext);
+  let { totalQuantity, totalPrice } = useContext(CartContext);
   const { loggedInUser } = useContext(Auth);
 
   // Dynamic greeting
@@ -24,7 +25,7 @@ const Home = () => {
     },
     {
       icon: TrendingUp,
-      value: "$0.00",
+      value: `$ ${totalPrice.toFixed(2)}`,
       title: "Cart Value",
       description: "Ready to checkout",
       color: "bg-[#293630] text-[#B5CFC2]",
@@ -171,6 +172,7 @@ const Home = () => {
           ))}
         </section>
       </div>
+      <HomeCollection />
     </div>
   );
 };

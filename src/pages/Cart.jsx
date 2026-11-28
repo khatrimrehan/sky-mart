@@ -11,12 +11,14 @@ import {
 import { useNavigate } from "react-router";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
+import { toast } from "sonner";
 
 const Cart = ({ cartOpen, setCartOpen }) => {
   const navigate = useNavigate();
 
   const {
     cart,
+    setCart,
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
@@ -189,7 +191,29 @@ const Cart = ({ cartOpen, setCartOpen }) => {
                 Shipping calculated at checkout.
               </p>
 
-              <button className="w-full flex items-center justify-center gap-2 bg-white text-black rounded-lg py-3.5 mt-5 font-medium hover:bg-blue-100 transition cursor-pointer">
+              <button
+                onClick={() => {
+                  setCart([]);
+
+                  toast.success("Coming Soon!", {
+                    description: "Checkout functionality is not available yet.",
+                    position: "top-left",
+                    richColors: false,
+                    style: {
+                      background: "#192129",
+                      color: "#ACB9C8",
+                      border: "1px solid #354555",
+                    },
+                    classNames: {
+                      title: "!text-lg !font-semibold",
+                      description: "!text-sm !text-[#8192A5]",
+                    },
+                  });
+
+                  setCartOpen(false);
+                }}
+                className="w-full flex items-center justify-center gap-2 bg-white text-black rounded-lg py-3.5 mt-5 font-medium hover:bg-blue-100 active:scale-95 transition cursor-pointer"
+              >
                 Proceed to Checkout
                 <ArrowRight size={18} />
               </button>

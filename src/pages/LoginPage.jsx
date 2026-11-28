@@ -5,7 +5,6 @@ import { useForm } from "react-hook-form";
 import { Auth } from "../context/MyContext";
 import { toast } from "sonner";
 
-
 const LoginPage = () => {
   let navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
@@ -35,14 +34,23 @@ const LoginPage = () => {
     setLoggedInUser(user);
     localStorage.setItem("loggedInUser", JSON.stringify(user));
     toast.success("Login successful", {
-      description: `Welcome back ${loggedInUser.name}!`,
+      description: `Welcome back!`,
       duration: 1000,
+      position: "top-left",
+      richColors: false,
+      style: {
+        background: "#192129",
+        color: "#ACB9C8",
+        border: "1px solid #354555",
+      },
+      classNames: {
+        title: "!text-lg !font-semibold",
+        description: "!text-sm !text-[#8192A5]",
+      },
     });
     navigate("/home");
     reset();
   };
-
-  
 
   return (
     <div className="flex-1 bg-[#131415] text-white flex items-center justify-center px-6 py-12">
