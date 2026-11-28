@@ -3,9 +3,11 @@ import { Outlet, useLocation } from "react-router";
 import Navbar from "../components/Navbar";
 import Cart from "../pages/Cart";
 import Footer from "../components/Footer";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 const MainLayout = () => {
-  const [cartOpen, setCartOpen] = useState(false);
+  const { cartOpen, setCartOpen } = useContext(CartContext);
   const { pathname } = useLocation();
 
   useLayoutEffect(() => {

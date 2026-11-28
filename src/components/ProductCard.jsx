@@ -1,11 +1,20 @@
-import { ShoppingCart, Star } from "lucide-react";
+import { ShoppingCart, Star, Minus, Plus } from "lucide-react";
 import { useNavigate } from "react-router";
-
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 const ProductCard = ({ product }) => {
-  let navigate = useNavigate()
+  const { cart, addToCart, increaseQuantity, decreaseQuantity } =
+    useContext(CartContext);
+
+  const cartItem = cart.find((item) => item.id === product.id);
+
+  let navigate = useNavigate();
   return (
-    <div onClick={()=> navigate(`/products/${product.id}`)}className="group min-w-0 h-full flex flex-col bg-[#1b1c1c] border border-white/10 rounded-xl overflow-hidden hover:border-white/25 hover:-translate-y-1 transition-all duration-300">
+    <div
+      onClick={() => navigate(`/products/${product.id}`)}
+      className="group min-w-0 h-full flex flex-col bg-[#1b1c1c] border border-white/10 rounded-xl overflow-hidden hover:border-white/25 hover:-translate-y-1 transition-all duration-300"
+    >
       {/* Product Image */}
       <div className="relative aspect-square bg-white/8 flex items-center justify-center p-5 lg:p-7 overflow-hidden">
         <span className="absolute top-2 left-2 lg:top-3 lg:left-3 z-10 bg-[#131415]/75 backdrop-blur-md text-white rounded-full px-2.5 py-1 text-[10px] lg:text-xs">
@@ -58,10 +67,44 @@ const ProductCard = ({ product }) => {
               $ {product.price}
             </h3>
 
-            <button className="flex items-center justify-center gap-1.5 bg-white text-black rounded-lg px-3 lg:px-4 py-2 text-xs lg:text-sm font-medium hover:bg-blue-100 active:scale-95 transition cursor-pointer">
-              <ShoppingCart size={15} />
-              Add
-            </button>
+            {cartItem ? (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="cart-button-animation flex items-center gap-2 bg-[#131415] border border-white/10 rounded-lg"
+              >
+                <button
+                  onClick={() => decreaseQuantity(product.id)}
+                  className="p-2 hover:bg-white/10 rounded-l-lg transition cursor-pointer"
+                >
+                  <Minus size={14} />
+                </button>
+
+                <span
+                  key={cartItem.quantity}
+                  className="cart-button-animation text-sm min-w-4 text-center"
+                >
+                  {cartItem.quantity}
+                </span>
+
+                <button
+                  onClick={() => increaseQuantity(product.id)}
+                  className="p-2 hover:bg-white/10 rounded-r-lg transition cursor-pointer"
+                >
+                  <Plus size={14} />
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  addToCart(product);
+                }}
+                className="cart-button-animation flex items-center justify-center gap-1.5 bg-white text-black rounded-lg px-3 lg:px-4 py-2 text-xs lg:text-sm font-medium hover:bg-blue-100 active:scale-95 transition cursor-pointer"
+              >
+                <ShoppingCart size={15} />
+                Add
+              </button>
+            )}
           </div>
         </div>
       </div>

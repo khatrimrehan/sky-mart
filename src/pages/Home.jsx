@@ -2,8 +2,10 @@ import { useContext } from "react";
 import { Link } from "react-router";
 import { ArrowRight, Package, TrendingUp, Star, Tag } from "lucide-react";
 import { Auth } from "../context/MyContext";
+import { CartContext } from "../context/CartContext";
 
 const Home = () => {
+  let { totalQuantity } = useContext(CartContext);
   const { loggedInUser } = useContext(Auth);
 
   // Dynamic greeting
@@ -15,7 +17,7 @@ const Home = () => {
   const stats = [
     {
       icon: Package,
-      value: "0",
+      value: `${totalQuantity}`,
       title: "Cart Items",
       description: "In your bag",
       color: "bg-[#293039] text-[#B4C6DB]",

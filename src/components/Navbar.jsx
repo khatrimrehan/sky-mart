@@ -1,5 +1,6 @@
 import { useState, useContext, useEffect } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
+import { CartContext } from "../context/CartContext";
 import {
   ShoppingBag,
   ShoppingCart,
@@ -15,9 +16,10 @@ import {
 } from "lucide-react";
 import { Auth } from "../context/MyContext";
 
-const Navbar = ({ setCartOpen, authOnly = false }) => {
+const Navbar = ({ authOnly = false }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const { loggedInUser, setLoggedInUser } = useContext(Auth);
+  const { setCartOpen, totalQuantity } = useContext(CartContext);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -31,7 +33,6 @@ const Navbar = ({ setCartOpen, authOnly = false }) => {
       document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
-
   const navLinks = [
     {
       name: "Home",
@@ -125,9 +126,15 @@ const Navbar = ({ setCartOpen, authOnly = false }) => {
                 type="button"
                 onClick={() => setCartOpen(true)}
                 aria-label="Shopping cart"
-                className="flex items-center justify-center w-9 h-9 lg:w-11 lg:h-11 rounded-xl border border-white/10 bg-[#1b1c1c] hover:bg-[#303132] transition cursor-pointer"
+                className="relative flex items-center justify-center w-9 h-9 lg:w-11 lg:h-11 rounded-xl border border-white/10 bg-[#1b1c1c] hover:bg-[#303132] transition cursor-pointer"
               >
                 <ShoppingCart size={19} />
+
+                {totalQuantity > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 w-4 h-4  flex items-center justify-center bg-blue-100 text-black text-[10px] lg:text-[11px] font-bold rounded-sm">
+                    {totalQuantity}
+                  </span>
+                )}
               </button>
 
               {/* Logout */}

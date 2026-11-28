@@ -7,16 +7,23 @@ import {
   Truck,
   ShieldCheck,
   RotateCcw,
-  ChevronLeft,
-  ChevronRight,
+  Minus,
+  Plus,
 } from "lucide-react";
-import ProductCard from "../components/ProductCard";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 import { useEffect, useState } from "react";
 import axios from "axios";
 
 const SingleProductCard = () => {
   const [singleDataApiDetail, setSingleDataApiDetail] = useState([]);
+  const [isWishlisted, setIsWishlisted] = useState(false);
   let { id } = useParams();
+
+  const { cart, addToCart, increaseQuantity, decreaseQuantity } =
+    useContext(CartContext);
+
+  const cartItem = cart.find((item) => item.id === singleDataApiDetail.id);
 
   let singleApiData = async () => {
     try {
@@ -76,7 +83,7 @@ const SingleProductCard = () => {
 
             {/* Product Title */}
             <h1 className="text-2xl lg:text-5xl font-medium tracking-tight leading-tight mt-5">
-               {singleDataApiDetail.title}
+              {singleDataApiDetail.title}
             </h1>
 
             {/* Ratings */}
@@ -89,7 +96,10 @@ const SingleProductCard = () => {
                 <Star size={19} className="text-gray-600" />
               </div>
 
-              <span className="text-sm lg:text-lg text-gray-300"> {singleDataApiDetail.rating}</span>
+              <span className="text-sm lg:text-lg text-gray-300">
+                {" "}
+                {singleDataApiDetail.rating}
+              </span>
 
               <span className="text-xs lg:text-sm text-gray-500">
                 (90 reviews)
@@ -109,21 +119,71 @@ const SingleProductCard = () => {
             </p>
 
             {/* Add to Cart & Wishlist */}
-            <div className="flex items-center gap-3 mt-7">
-              <button
-                type="button"
-                className="flex-1 flex items-center justify-center gap-3 bg-white text-black rounded-xl py-4 text-sm lg:text-lg font-medium hover:bg-blue-100 active:scale-[0.98] transition cursor-pointer"
-              >
-                <ShoppingCart size={21} />
-                Add to Cart
-              </button>
+            <div className="flex items-center gap-3 mt-7 w-full">
+              {cartItem ? (
+                <div className="cart-button-animation flex-1 min-w-0 h-13 lg:h-16 flex items-center justify-between gap-2 bg-[#262728] border border-white/10 rounded-xl px-3 lg:px-4">
+                  <span className="flex items-center gap-2 text-blue-100 text-sm lg:text-lg font-medium whitespace-nowrap">
+                    <ShoppingCart size={18} />
+                    In Cart
+                  </span>
 
+                  {/* Quantity Controls */}
+                  <div className="flex items-center gap-1 bg-[#131415]/20 border border-white/10 rounded-lg p-[3px] lg:p-[5px]">
+                    <button
+                      onClick={() => decreaseQuantity(cartItem.id)}
+                      className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/10 active:scale-90 transition cursor-pointer"
+                    >
+                      <Minus size={17} />
+                    </button>
+
+                    <span
+                      key={cartItem.quantity}
+                      className="cart-button-animation min-w-7 text-center text-sm lg:text-base font-medium tabular-nums"
+                    >
+                      {cartItem.quantity}
+                    </span>
+
+                    <button
+                      onClick={() => increaseQuantity(cartItem.id)}
+                      className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-white/10 active:scale-90 transition cursor-pointer"
+                    >
+                      <Plus size={17} />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  disabled={!singleDataApiDetail.id}
+                  onClick={() => addToCart(singleDataApiDetail)}
+                  className="cart-button-animation flex-1 min-w-0 h-14 lg:h-15 flex items-center justify-center gap-3 bg-white text-black rounded-xl text-sm lg:text-lg font-medium hover:bg-blue-100 active:scale-[0.98] transition cursor-pointer disabled:opacity-50"
+                >
+                  <ShoppingCart size={21} />
+                  Add to Cart
+                </button>
+              )}
+
+              {/* Wishlist Button */}
               <button
                 type="button"
-                aria-label="Add to wishlist"
-                className="flex items-center justify-center w-13 h-13 lg:w-15 lg:h-15 bg-[#1b1c1c] border border-white/10 rounded-xl text-gray-400 hover:text-rose-300 hover:border-rose-300/30 active:scale-95 transition cursor-pointer"
+                onClick={() => setIsWishlisted((prev) => !prev)}
+                aria-label={
+                  isWishlisted ? "Remove from wishlist" : "Add to wishlist"
+                }
+                aria-pressed={isWishlisted}
+                className={`shrink-0 flex items-center justify-center w-14 h-14 lg:w-15 lg:h-15 border rounded-xl active:scale-90 transition-all duration-300 cursor-pointer ${
+                  isWishlisted
+                    ? "bg-red-500/10 border-red-500/30 text-red-500"
+                    : "bg-[#1b1c1c] border-white/10 text-gray-400 hover:text-red-400"
+                }`}
               >
-                <Heart size={24} strokeWidth={1.7} />
+                <Heart
+                  size={24}
+                  strokeWidth={1.7}
+                  fill={isWishlisted ? "currentColor" : "none"}
+                  className={`transition-all duration-300 ${
+                    isWishlisted ? "scale-110" : "scale-100"
+                  }`}
+                />
               </button>
             </div>
 
@@ -193,7 +253,7 @@ const SingleProductCard = () => {
                 <ChevronRight size={20} />
               </button>
             </div>*/}
-          </div> 
+          </div>
         </section>
 
         {/* Related Products */}
