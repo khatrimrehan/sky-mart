@@ -1,11 +1,16 @@
-import { useState } from "react";
-import { Outlet } from "react-router";
+import { useLayoutEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router";
 import Navbar from "../components/Navbar";
 import Cart from "../pages/Cart";
 import Footer from "../components/Footer";
 
 const MainLayout = () => {
   const [cartOpen, setCartOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
 
   return (
     <div className="min-h-dvh bg-[#131415] text-white">
@@ -18,7 +23,7 @@ const MainLayout = () => {
           <Outlet />
         </div>
 
-        <Footer/>
+        <Footer />
       </div>
 
       <Cart cartOpen={cartOpen} setCartOpen={setCartOpen} />

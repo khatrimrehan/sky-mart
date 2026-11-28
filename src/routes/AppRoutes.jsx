@@ -10,6 +10,7 @@ import Home from "../pages/Home";
 import Shop from "../pages/Shop";
 import About from "../pages/About";
 import Cart from "../pages/Cart";
+import SingleProductCard from "../components/SingleProductCard";
 
 const AppRoutes = () => {
   let router = createBrowserRouter([
@@ -47,6 +48,10 @@ const AppRoutes = () => {
               path: "/about",
               element: <About />,
             },
+            {
+              path:"/products/:id",
+              element:<SingleProductCard />
+            }
            
           ],
         },

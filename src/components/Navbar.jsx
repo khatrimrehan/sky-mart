@@ -11,6 +11,7 @@ import {
   ChevronRight,
   UserRound,
   ArrowUpRight,
+  Lock,
 } from "lucide-react";
 import { Auth } from "../context/MyContext";
 
@@ -59,14 +60,29 @@ const Navbar = ({ setCartOpen, authOnly = false }) => {
 
   return (
     <nav className="fixed top-0 left-0 z-50 w-full bg-[#131415] text-white border-b border-white/10">
-      <div className="max-w-[1280px] mx-auto h-[72px] px-5 lg:px-10 flex items-center justify-between relative">
+      <div className="max-w-[1280px]  mx-auto h-[72px] px-5 lg:px-10 flex items-center justify-between relative">
         {/* Logo - Always Visible */}
-        <Link to={authOnly ? "/" : "/home"} className="flex items-center gap-3">
-          <ShoppingBag size={26} className="text-blue-100" />
+        <Link
+          to={authOnly ? "/" : "/home"}
+          className="flex w-full items-center gap-3"
+        >
+          <div className="flex items-center justify-between w-full">
+            <div className="flex items-center gap-2">
+              <ShoppingBag size={26} className="text-blue-100" />
 
-          <h1 className="text-base lg:text-xl font-semibold tracking-tight">
-            SkyMart
-          </h1>
+              <h1 className="text-base lg:text-xl font-semibold tracking-tight">
+                SkyMart
+              </h1>
+            </div>
+            {authOnly && (
+              <div className="flex items-center gap-1 lg:gap-2 text-[8px] lg:text-[12px] text-white/30 tracking-wide">
+                <Lock size="1em" />
+                <p className="whitespace-nowrap">
+                  256-BIT ENCRYPTED ARCHITECTURE
+                </p>
+              </div>
+            )}
+          </div>
         </Link>
 
         {!authOnly && (
@@ -139,7 +155,6 @@ const Navbar = ({ setCartOpen, authOnly = false }) => {
         )}
       </div>
 
-      {/* Mobile Dropdown */}
       {/* Mobile Dropdown */}
       {!authOnly && (
         <div

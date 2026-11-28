@@ -44,7 +44,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="w-full px-5 pt-2 lg:pt-1 lg:px-10 text-white">
+    <div className="padd text-white">
       <div className="max-w-[1180px] mx-auto">
         {/* Welcome Banner */}
         <section className="relative overflow-hidden bg-[#1b1c1c] rounded-2xl border border-white/10 p-4 sm:p-8 lg:p-12">
