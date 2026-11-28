@@ -4,7 +4,6 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { toast } from "sonner";
 
-
 const ProductCard = ({ product }) => {
   const { cart, addToCart, increaseQuantity, decreaseQuantity } =
     useContext(CartContext);
@@ -102,6 +101,17 @@ const ProductCard = ({ product }) => {
                   addToCart(product);
                   toast.success("Product Added To Cart", {
                     duration: 1500,
+                    position: "top-left",
+                    richColors: false,
+                    style: {
+                      background: "#192129",
+                      color: "#ACB9C8",
+                      border: "1px solid #354555",
+                    },
+                    classNames: {
+                      title: "!text-lg !font-semibold",
+                      description: "!text-sm !text-[#8192A5]",
+                    },
                   });
                 }}
                 className="cart-button-animation flex items-center justify-center gap-1.5 bg-white text-black rounded-lg px-3 lg:px-4 py-2 text-xs lg:text-sm font-medium hover:bg-blue-100 active:scale-95 transition cursor-pointer"

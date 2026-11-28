@@ -64,7 +64,7 @@ const SingleProductCard = () => {
           {/* Product Image */}
           <div className="group relative aspect-square bg-white/8 rounded-2xl overflow-hidden flex items-center justify-center p-8 lg:p-12">
             <span className="absolute top-4 left-4 bg-[#131415]/80 text-white text-xs lg:text-sm rounded-full px-3 py-1.5">
-              Furniture
+              {singleDataApiDetail.category}
             </span>
 
             <img
