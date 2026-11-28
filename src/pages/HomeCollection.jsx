@@ -67,7 +67,7 @@ const HomeCollection = () => {
   ];
 
   return (
-    <div className="w-[1180px] mx-auto text-white flex flex-col gap-7 lg:gap-10 pt-8 lg:pb-6">
+    <div className="max-w-[1180px] mx-auto text-white flex flex-col gap-7 lg:gap-10 pt-8 lg:pb-6">
 
       {/* Shop by Category */}
       <section>
